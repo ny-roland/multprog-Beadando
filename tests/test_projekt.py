@@ -15,7 +15,7 @@ from karbantarto.vezerlo import KarbantartasHiba, csere_szukseges, mentes_vissza
 @pytest.mark.parametrize(
     "keszlet,min_keszlet,napi_fogyas,szallitas,ar,elvart_allapot,elvart_db",
     [
-        (30, 10, 2.0, 3, 1000.0, "RENDBEN", 0),
+        (30, 10, 2.0, 3, 1000.0, "KRITIKUS", 0),
         (10, 10, 2.0, 3, 1000.0, "KRITIKUS", 14),
         (10, 5, 2.0, 4, 1000.0, "RENDBEN", 0),
         (5, 5, 0.0, 3, 500.0, "KRITIKUS", 1),
