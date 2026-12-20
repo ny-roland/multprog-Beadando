@@ -18,6 +18,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import httpx
 from sqlalchemy import delete, select
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from backend.database import make_engine
@@ -201,6 +202,22 @@ class SwapController:
         info = await self._api(lambda: self.client.get_connection_info(postgres_id), "kapcsolati adatok")
         return with_ssl(info["externalConnectionString"])
 
+    async def _wait_for_connection(self, engine) -> None:
+        """Az új példány külső elérése az ``available`` állapot után még késhet."""
+        def can_connect() -> bool:
+            try:
+                with engine.connect() as conn:
+                    conn.exec_driver_sql("SELECT 1")
+                return True
+            except OperationalError as exc:
+                logger.warning("Az adatbázis még nem fogad kapcsolatot: %s", str(exc).splitlines()[0])
+                return False
+
+        async def ready() -> bool:
+            return await asyncio.to_thread(can_connect)
+
+        await self._wait_until(ready, "kapcsolódás az új adatbázishoz (ellenőrizd az IP-hozzáférést)")
+
     async def _deploy_and_wait(self) -> None:
         service = self.cfg.render_backend_service_id
         deploy_id = await self._api(lambda: self.client.trigger_deploy(service), "telepítés indítása")
@@ -344,6 +361,7 @@ class SwapController:
                 name=run["new_postgres_name"], owner_id=self.cfg.render_owner_id,
                 plan=self.cfg.new_db_plan, region=self.cfg.new_db_region, version=self.cfg.new_db_version,
                 database_name=self.cfg.database_name, database_user=self.cfg.database_user,
+                ip_allow_list=[c.strip() for c in self.cfg.new_db_ip_allowlist.split(",") if c.strip()],
             )
         except TransientProviderError as exc:
             logger.warning("Bizonytalan létrehozás (%s), egyeztetés a szolgáltatóval…", exc)
@@ -371,6 +389,7 @@ class SwapController:
         backup = bk.load_backup(self.run_state["backup_path"])
         engine = make_engine(await self._external_url(self.run_state["new_postgres_id"]))
         try:
+            await self._wait_for_connection(engine)
             try:
                 await asyncio.to_thread(bk.restore_backup, backup, engine)
             except bk.RestoreError:
