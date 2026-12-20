@@ -135,7 +135,8 @@ class RenderClient:
         return _unwrap_list(payload, "postgres")
 
     async def create_postgres(self, *, name: str, owner_id: str, plan: str, region: str,
-                              version: str, database_name: str, database_user: str) -> dict:
+                              version: str, database_name: str, database_user: str,
+                              ip_allow_list: list[str] | None = None) -> dict:
         body = {
             "name": name,
             "ownerId": owner_id,
@@ -145,6 +146,8 @@ class RenderClient:
             "databaseName": database_name,
             "databaseUser": database_user,
         }
+        if ip_allow_list:
+            body["ipAllowList"] = [{"cidrBlock": c, "description": "karbantarto"} for c in ip_allow_list]
         return await self._request("POST", "/postgres", json=body)
 
     async def get_connection_info(self, postgres_id: str) -> dict:
