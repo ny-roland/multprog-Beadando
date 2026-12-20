@@ -114,7 +114,7 @@ def compute_reorder_suggestion(
     _validate(product, window_days, coverage_days)
     usage = average_daily_usage(movements, product.product_id, reference_time, window_days)
     reorder_point = usage * product.lead_time_days + product.min_stock
-    if product.stock >= reorder_point + EPSILON:
+    if product.stock >= reorder_point - EPSILON:
         return None
     target = usage * (product.lead_time_days + coverage_days) + product.min_stock
     quantity = max(1, math.ceil(target - product.stock - EPSILON))
