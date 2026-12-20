@@ -1,0 +1,235 @@
+﻿
+2026-12-20 14:45:49,099 ERROR    [maintenance.monitor] ĂllapotlekĂ©rdezĂ©s sikertelen: GET 
+/postgres/dpg-dcjska40916s73bu9lu0-a: HTTP 401 {"message":"Unauthorized"}
+2026-12-20 14:45:49,100 INFO     [maintenance.monitor] DĂ¶ntĂ©s: none â€“ Az Ăˇllapot nem kĂ©rdezhetĹ‘ le; ez 
+Ă¶nmagĂˇban nem ok a cserĂ©re.
+2026-12-20 14:56:39,135 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 14:56:39,135 INFO     [maintenance.monitor] DĂ¶ntĂ©s: none â€“ Rendben (Ăˇllapot: available).
+2026-12-20 15:03:42,838 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:03:42,838 INFO     [maintenance.monitor] DĂ¶ntĂ©s: none â€“ Rendben (Ăˇllapot: available).
+2026-12-20 15:27:17,261 INFO     [maintenance.monitor] ĂśtemezĹ‘ fut: 60 mp-enkĂ©nt ellenĹ‘riz (csere engedĂ©lyezve: 
+True).
+2026-12-20 15:27:19,518 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:27:19,518 INFO     [maintenance.monitor] DĂ¶ntĂ©s: none â€“ Rendben (Ăˇllapot: available).
+2026-12-20 15:28:17,982 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:28:17,982 INFO     [maintenance.monitor] DĂ¶ntĂ©s: none â€“ Rendben (Ăˇllapot: available).
+2026-12-20 15:29:33,307 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:29:33,308 INFO     [maintenance.monitor] DĂ¶ntĂ©s: none â€“ Rendben (Ăˇllapot: available).
+2026-12-20 15:31:07,573 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:31:07,574 INFO     [maintenance.monitor] DĂ¶ntĂ©s: none â€“ Rendben (Ăˇllapot: available).
+2026-12-20 15:31:26,859 ERROR    [maintenance] Hiba: [WinError 87] The parameter is incorrect
+2026-12-20 15:32:36,625 ERROR    [maintenance] Hiba: [WinError 87] The parameter is incorrect
+2026-12-20 15:34:47,688 INFO     [maintenance.monitor] ĂśtemezĹ‘ fut: 60 mp-enkĂ©nt ellenĹ‘riz (csere engedĂ©lyezve: 
+True).
+2026-12-20 15:34:48,493 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:34:48,493 INFO     [maintenance.monitor] DĂ¶ntĂ©s: none â€“ Rendben (Ăˇllapot: available).
+2026-12-20 15:35:48,439 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:35:48,440 INFO     [maintenance.monitor] DĂ¶ntĂ©s: swap â€“ EsedĂ©kes tervezett karbantartĂˇs 
+(2026-12-proba-1).
+2026-12-20 15:35:49,505 INFO     [maintenance.swap] Csere indul: run=20261220143549-360565 
+forrĂˇs=dpg-dcjska40916s73bu9lu0-a ok=EsedĂ©kes tervezett karbantartĂˇs (2026-12-proba-1).
+2026-12-20 15:35:49,507 INFO     [maintenance.swap] LĂ©pĂ©s indul: preflight
+2026-12-20 15:35:50,111 ERROR    [maintenance.swap] A csere leĂˇllt a(z) preflight lĂ©pĂ©snĂ©l: GET 
+/services/srv-dcjsnad9el5s73ap0bi0/env-vars: HTTP 403 {"message":"forbidden"}
+. A karbantartĂˇs Ă©rvĂ©nyben marad; javĂ­tĂˇs utĂˇn: python -m maintenance resume
+2026-12-20 15:35:50,113 ERROR    [maintenance.monitor] Az ellenĹ‘rzĂ©s hibĂˇval zĂˇrult
+Traceback (most recent call last):
+  File "D:\oraiszarok\raktar\maintenance\monitor.py", line 95, in job
+    await check_once(cfg, client, store, allow_swap=allow_swap)
+  File "D:\oraiszarok\raktar\maintenance\monitor.py", line 71, in check_once
+    await controller.run(approve_delete=cfg.delete_approved_source_id)
+  File "D:\oraiszarok\raktar\maintenance\swap.py", line 168, in run
+    await getattr(self, f"step_{step}")()
+  File "D:\oraiszarok\raktar\maintenance\swap.py", line 255, in step_preflight
+    keys = await self._api(lambda: self.client.list_env_var_keys(self.cfg.render_backend_service_id),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           "kĂ¶rnyezeti vĂˇltozĂłk")
+                           ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\oraiszarok\raktar\maintenance\swap.py", line 188, in _api
+    return await with_retries(operation, self.cfg.max_retries, self.cfg.retry_base_delay_seconds,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              self.sleep, description)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\oraiszarok\raktar\maintenance\render_client.py", line 45, in with_retries
+    return await operation()
+           ^^^^^^^^^^^^^^^^^
+  File "D:\oraiszarok\raktar\maintenance\render_client.py", line 111, in list_env_var_keys
+    payload = await self._request("GET", f"/services/{service_id}/env-vars", params={"limit": 100})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\oraiszarok\raktar\maintenance\render_client.py", line 95, in _request
+    raise PermanentProviderError(
+        f"{method} {path}: HTTP {response.status_code} {response.text[:200]}"
+    )
+maintenance.render_client.PermanentProviderError: GET /services/srv-dcjsnad9el5s73ap0bi0/env-vars: HTTP 403 
+{"message":"forbidden"}
+
+2026-12-20 15:36:48,442 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:36:48,442 INFO     [maintenance.monitor] DĂ¶ntĂ©s: swap â€“ EsedĂ©kes tervezett karbantartĂˇs 
+(2026-12-proba-1).
+2026-12-20 15:36:48,445 WARNING  [maintenance.monitor] Befejezetlen futĂˇs van (20261220143549-360565, failed); Ăşj 
+csere nem indul, hasznĂˇld a resume parancsot.
+2026-12-20 15:37:48,481 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:37:48,481 INFO     [maintenance.monitor] DĂ¶ntĂ©s: swap â€“ EsedĂ©kes tervezett karbantartĂˇs 
+(2026-12-proba-1).
+2026-12-20 15:37:48,485 WARNING  [maintenance.monitor] Befejezetlen futĂˇs van (20261220143549-360565, failed); Ăşj 
+csere nem indul, hasznĂˇld a resume parancsot.
+2026-12-20 15:38:48,548 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:38:48,548 INFO     [maintenance.monitor] DĂ¶ntĂ©s: swap â€“ EsedĂ©kes tervezett karbantartĂˇs 
+(2026-12-proba-1).
+2026-12-20 15:38:48,552 WARNING  [maintenance.monitor] Befejezetlen futĂˇs van (20261220143549-360565, failed); Ăşj 
+csere nem indul, hasznĂˇld a resume parancsot.
+2026-12-20 15:39:48,472 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:39:48,472 INFO     [maintenance.monitor] DĂ¶ntĂ©s: swap â€“ EsedĂ©kes tervezett karbantartĂˇs 
+(2026-12-proba-1).
+2026-12-20 15:39:48,475 WARNING  [maintenance.monitor] Befejezetlen futĂˇs van (20261220143549-360565, failed); Ăşj 
+csere nem indul, hasznĂˇld a resume parancsot.
+2026-12-20 15:40:48,464 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:40:48,464 INFO     [maintenance.monitor] DĂ¶ntĂ©s: swap â€“ EsedĂ©kes tervezett karbantartĂˇs 
+(2026-12-proba-1).
+2026-12-20 15:40:48,467 WARNING  [maintenance.monitor] Befejezetlen futĂˇs van (20261220143549-360565, failed); Ăşj 
+csere nem indul, hasznĂˇld a resume parancsot.
+2026-12-20 15:41:48,453 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:41:48,453 INFO     [maintenance.monitor] DĂ¶ntĂ©s: swap â€“ EsedĂ©kes tervezett karbantartĂˇs 
+(2026-12-proba-1).
+2026-12-20 15:41:48,456 WARNING  [maintenance.monitor] Befejezetlen futĂˇs van (20261220143549-360565, failed); Ăşj 
+csere nem indul, hasznĂˇld a resume parancsot.
+2026-12-20 15:42:48,442 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:42:48,443 INFO     [maintenance.monitor] DĂ¶ntĂ©s: swap â€“ EsedĂ©kes tervezett karbantartĂˇs 
+(2026-12-proba-1).
+2026-12-20 15:42:48,446 WARNING  [maintenance.monitor] Befejezetlen futĂˇs van (20261220143549-360565, failed); Ăşj 
+csere nem indul, hasznĂˇld a resume parancsot.
+2026-12-20 15:43:48,455 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:43:48,455 INFO     [maintenance.monitor] DĂ¶ntĂ©s: swap â€“ EsedĂ©kes tervezett karbantartĂˇs 
+(2026-12-proba-1).
+2026-12-20 15:43:48,458 WARNING  [maintenance.monitor] Befejezetlen futĂˇs van (20261220143549-360565, failed); Ăşj 
+csere nem indul, hasznĂˇld a resume parancsot.
+2026-12-20 15:44:48,445 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:44:48,445 INFO     [maintenance.monitor] DĂ¶ntĂ©s: swap â€“ EsedĂ©kes tervezett karbantartĂˇs 
+(2026-12-proba-1).
+2026-12-20 15:44:48,450 WARNING  [maintenance.monitor] Befejezetlen futĂˇs van (20261220143549-360565, failed); Ăşj 
+csere nem indul, hasznĂˇld a resume parancsot.
+2026-12-20 15:45:48,452 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjska40916s73bu9lu0-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T12:29:28.283296+00:00
+2026-12-20 15:45:48,452 INFO     [maintenance.monitor] DĂ¶ntĂ©s: swap â€“ EsedĂ©kes tervezett karbantartĂˇs 
+(2026-12-proba-1).
+2026-12-20 15:45:48,455 WARNING  [maintenance.monitor] Befejezetlen futĂˇs van (20261220143549-360565, failed); Ăşj 
+csere nem indul, hasznĂˇld a resume parancsot.
+2026-12-20 15:46:16,124 INFO     [maintenance.monitor] ĂśtemezĹ‘ leĂˇllt.
+2026-12-20 15:48:56,606 INFO     [maintenance.swap] LĂ©pĂ©s indul: preflight
+2026-12-20 15:48:58,537 INFO     [maintenance.swap] ElĹ‘feltĂ©telek rendben: forrĂˇs=dpg-dcjska40916s73bu9lu0-a 
+csomag=free, Ăşj: free/frankfurt/v16, mentĂ©si hely: D:\oraiszarok\raktar\backups
+2026-12-20 15:48:58,539 INFO     [maintenance.swap] LĂ©pĂ©s kĂ©sz: preflight
+2026-12-20 15:48:58,540 INFO     [maintenance.swap] LĂ©pĂ©s indul: maintenance_on
+2026-12-20 15:48:59,267 INFO     [maintenance.swap] TelepĂ­tĂ©s elindĂ­tva: dep-dcjulme1egvs73cut52g
+2026-12-20 15:50:22,324 INFO     [maintenance.swap] TelepĂ­tĂ©s kĂ©sz: dep-dcjulme1egvs73cut52g
+2026-12-20 15:50:22,559 INFO     [maintenance.swap] LĂ©pĂ©s kĂ©sz: maintenance_on
+2026-12-20 15:50:22,559 INFO     [maintenance.swap] LĂ©pĂ©s indul: final_backup
+2026-12-20 15:50:22,856 ERROR    [maintenance.swap] A csere leĂˇllt a(z) final_backup lĂ©pĂ©snĂ©l: GET 
+/postgres/dpg-dcjska40916s73bu9lu0-a/connection-info: HTTP 403 {"message":"Your API key lacks required permissions. 
+This endpoint requires at least the following scopes: postgres.secrets.read.","code":"insufficient_token_scope"}
+. A karbantartĂˇs Ă©rvĂ©nyben marad; javĂ­tĂˇs utĂˇn: python -m maintenance resume
+2026-12-20 15:50:22,860 ERROR    [maintenance] Hiba: GET /postgres/dpg-dcjska40916s73bu9lu0-a/connection-info: HTTP 
+403 {"message":"Your API key lacks required permissions. This endpoint requires at least the following scopes: 
+postgres.secrets.read.","code":"insufficient_token_scope"}
+
+2026-12-20 15:51:56,259 INFO     [maintenance.swap] LĂ©pĂ©s indul: final_backup
+2026-12-20 15:51:58,695 INFO     [maintenance.backup] MentĂ©s kĂ©sz: 
+backup_dpg-dcjska40916s73bu9lu0-a_20261220T145157Z.json (forrĂˇs: dpg-dcjska40916s73bu9lu0-a, sorok: {'products': 13, 
+'stock_movements': 284})
+2026-12-20 15:51:58,914 INFO     [maintenance.swap] LĂ©pĂ©s kĂ©sz: final_backup
+2026-12-20 15:51:58,914 INFO     [maintenance.swap] LĂ©pĂ©s indul: local_verify
+2026-12-20 15:52:00,802 INFO     [maintenance.backup] VisszaĂˇllĂ­tĂˇs kĂ©sz (sqlite).
+2026-12-20 15:52:00,811 INFO     [maintenance.backup] EllenĹ‘rzĂ©s OK â€“ products: 13 sor tartalma egyezik
+2026-12-20 15:52:00,811 INFO     [maintenance.backup] EllenĹ‘rzĂ©s OK â€“ stock_movements: 284 sor tartalma egyezik
+2026-12-20 15:52:00,812 INFO     [maintenance.backup] EllenĹ‘rzĂ©s OK â€“ kapcsolatok: nincs Ăˇrva mozgĂˇs
+2026-12-20 15:52:00,812 INFO     [maintenance.backup] EllenĹ‘rzĂ©s OK â€“ szabĂˇly: 5 javaslat egyezik 
+(2026-12-20T14:51:57+00:00)
+2026-12-20 15:52:00,812 INFO     [maintenance.backup] EllenĹ‘rzĂ©s OK â€“ azonosĂ­tĂłkĂ©pzĂ©s: Ăşj id 14 > 13
+2026-12-20 15:52:00,816 INFO     [maintenance.swap] LĂ©pĂ©s kĂ©sz: local_verify
+2026-12-20 15:52:00,816 INFO     [maintenance.swap] LĂ©pĂ©s indul: delete_old
+2026-12-20 15:52:01,531 WARNING  [maintenance.swap] RĂ©gi pĂ©ldĂˇny tĂ¶rlĂ©se kĂ©rve: dpg-dcjska40916s73bu9lu0-a
+2026-12-20 15:52:01,730 INFO     [maintenance.swap] LĂ©pĂ©s kĂ©sz: delete_old
+2026-12-20 15:52:01,730 INFO     [maintenance.swap] LĂ©pĂ©s indul: create_new
+2026-12-20 15:52:04,328 INFO     [maintenance.swap] LĂ©pĂ©s kĂ©sz: create_new
+2026-12-20 15:52:04,328 INFO     [maintenance.swap] LĂ©pĂ©s indul: wait_new
+2026-12-20 15:52:05,011 INFO     [maintenance.swap] Ăšj pĂ©ldĂˇny Ăˇllapota: creating
+2026-12-20 15:52:15,748 INFO     [maintenance.swap] Ăšj pĂ©ldĂˇny Ăˇllapota: creating
+2026-12-20 15:52:26,483 INFO     [maintenance.swap] Ăšj pĂ©ldĂˇny Ăˇllapota: creating
+2026-12-20 15:52:37,197 INFO     [maintenance.swap] Ăšj pĂ©ldĂˇny Ăˇllapota: creating
+2026-12-20 15:52:47,899 INFO     [maintenance.swap] Ăšj pĂ©ldĂˇny Ăˇllapota: creating
+2026-12-20 15:52:58,632 INFO     [maintenance.swap] Ăšj pĂ©ldĂˇny Ăˇllapota: creating
+2026-12-20 15:53:09,392 INFO     [maintenance.swap] Ăšj pĂ©ldĂˇny Ăˇllapota: creating
+2026-12-20 15:53:20,260 INFO     [maintenance.swap] Ăšj pĂ©ldĂˇny Ăˇllapota: creating
+2026-12-20 15:53:30,969 INFO     [maintenance.swap] Ăšj pĂ©ldĂˇny Ăˇllapota: available
+2026-12-20 15:53:30,972 INFO     [maintenance.swap] LĂ©pĂ©s kĂ©sz: wait_new
+2026-12-20 15:53:30,972 INFO     [maintenance.swap] LĂ©pĂ©s indul: restore_new
+2026-12-20 15:53:32,341 ERROR    [maintenance.swap] A csere leĂˇllt a(z) restore_new lĂ©pĂ©snĂ©l: 
+(psycopg.OperationalError) connection failed: connection to server at "18.196.138.205", port 5432 failed: SSL 
+connection has been closed unexpectedly
+Multiple connection attempts failed. All failures were:
+- host: 'dpg-dcjun4btqb8s73fathfg-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.65.142.85': connection 
+failed: connection to server at "3.65.142.85", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dcjun4btqb8s73fathfg-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.120.236.187': connection 
+failed: connection to server at "3.120.236.187", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dcjun4btqb8s73fathfg-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '18.196.138.205': connection 
+failed: connection to server at "18.196.138.205", port 5432 failed: SSL connection has been closed unexpectedly
+(Background on this error at: https://sqlalche.me/e/21/e3q8). A karbantartĂˇs Ă©rvĂ©nyben marad; javĂtĂˇs utĂˇn: 
+python -m maintenance resume
+2026-12-20 15:53:32,345 ERROR    [maintenance] Hiba: (psycopg.OperationalError) connection failed: connection to 
+server at "18.196.138.205", port 5432 failed: SSL connection has been closed unexpectedly
+Multiple connection attempts failed. All failures were:
+- host: 'dpg-dcjun4btqb8s73fathfg-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.65.142.85': connection 
+failed: connection to server at "3.65.142.85", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dcjun4btqb8s73fathfg-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.120.236.187': connection 
+failed: connection to server at "3.120.236.187", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dcjun4btqb8s73fathfg-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '18.196.138.205': connection 
+failed: connection to server at "18.196.138.205", port 5432 failed: SSL connection has been closed unexpectedly
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-20 16:06:04,650 INFO     [maintenance.swap] LĂ©pĂ©s indul: restore_new
+2026-12-20 16:06:07,040 INFO     [maintenance.backup] VisszaĂˇllĂ­tĂˇs kĂ©sz (postgresql).
+2026-12-20 16:06:07,367 INFO     [maintenance.backup] EllenĹ‘rzĂ©s OK â€“ products: 13 sor tartalma egyezik
+2026-12-20 16:06:07,367 INFO     [maintenance.backup] EllenĹ‘rzĂ©s OK â€“ stock_movements: 284 sor tartalma egyezik
+2026-12-20 16:06:07,368 INFO     [maintenance.backup] EllenĹ‘rzĂ©s OK â€“ kapcsolatok: nincs Ăˇrva mozgĂˇs
+2026-12-20 16:06:07,369 INFO     [maintenance.backup] EllenĹ‘rzĂ©s OK â€“ szabĂˇly: 5 javaslat egyezik 
+(2026-12-20T14:51:57+00:00)
+2026-12-20 16:06:07,369 INFO     [maintenance.backup] EllenĹ‘rzĂ©s OK â€“ azonosĂ­tĂłkĂ©pzĂ©s: Ăşj id 14 > 13
+2026-12-20 16:06:07,373 INFO     [maintenance.swap] LĂ©pĂ©s kĂ©sz: restore_new
+2026-12-20 16:06:07,373 INFO     [maintenance.swap] LĂ©pĂ©s indul: switch_backend
+2026-12-20 16:06:08,915 INFO     [maintenance.swap] TelepĂ­tĂ©s elindĂ­tva: dep-dcjutnrtqb8s73fbfmtg
+2026-12-20 16:07:31,531 INFO     [maintenance.swap] TelepĂ­tĂ©s kĂ©sz: dep-dcjutnrtqb8s73fbfmtg
+2026-12-20 16:07:31,533 INFO     [maintenance.swap] LĂ©pĂ©s kĂ©sz: switch_backend
+2026-12-20 16:07:31,534 INFO     [maintenance.swap] LĂ©pĂ©s indul: post_verify
+2026-12-20 16:07:33,438 INFO     [maintenance.swap] UtĂłellenĹ‘rzĂ©s rendben: tartalom, szabĂˇly, ĂrĂˇszĂˇr, prĂłbaĂ
+rĂˇs.
+2026-12-20 16:07:33,441 INFO     [maintenance.swap] LĂ©pĂ©s kĂ©sz: post_verify
+2026-12-20 16:07:33,441 INFO     [maintenance.swap] LĂ©pĂ©s indul: record_success
+2026-12-20 16:07:33,444 INFO     [maintenance.swap] LĂ©pĂ©s kĂ©sz: record_success
+2026-12-20 16:07:33,444 INFO     [maintenance.swap] Ăšj aktĂ­v pĂ©ldĂˇny rĂ¶gzĂ­tve: dpg-dcjun4btqb8s73fathfg-a
+2026-12-20 16:07:33,444 INFO     [maintenance.swap] LĂ©pĂ©s indul: maintenance_off
+2026-12-20 16:07:34,273 INFO     [maintenance.swap] TelepĂ­tĂ©s elindĂ­tva: dep-dcjuud5bedkc738viu90
+2026-12-20 16:08:46,581 INFO     [maintenance.swap] TelepĂ­tĂ©s kĂ©sz: dep-dcjuud5bedkc738viu90
+2026-12-20 16:08:46,677 INFO     [maintenance.swap] LĂ©pĂ©s kĂ©sz: maintenance_off
+2026-12-20 16:08:46,680 INFO     [maintenance.swap] A csere sikeresen befejezĹ‘dĂ¶tt (run=20261220143549-360565).
+2026-12-20 16:09:34,029 INFO     [maintenance.monitor] Ăllapot: pĂ©ldĂˇny=dpg-dcjun4btqb8s73fathfg-a 
+stĂˇtusz=available lejĂˇrat=2027-01-19T14:52:01.820935+00:00
+2026-12-20 16:09:34,030 INFO     [maintenance.monitor] DĂ¶ntĂ©s: already_done â€“ A(z) '2026-12-proba-1' 
+karbantartĂˇsi kĂ©rĂ©s mĂˇr teljesĂĽlt.
+
+
