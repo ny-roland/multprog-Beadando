@@ -29,6 +29,9 @@ class MaintenanceConfig(BaseSettings):
     new_db_name_prefix: str = "raktar-db"
     database_name: str = "raktar"
     database_user: str = "raktar"
+    # külső elérés az új példányhoz (vesszővel elválasztott CIDR-lista); a vezérlő gépének
+    # címe kell, hogy a mentés visszatölthető legyen. Pl. "84.1.2.3/32" vagy "0.0.0.0/0"
+    new_db_ip_allowlist: str = "0.0.0.0/0"
 
     # időzítés és döntés
     check_interval_seconds: int = 300
