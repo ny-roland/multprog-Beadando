@@ -1,0 +1,1 @@
+"""Feldolgozási réteg: tiszta szabályfüggvények."""

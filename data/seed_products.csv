@@ -1,0 +1,13 @@
+sku,name,category,unit_price,stock,min_stock,lead_time_days
+CSV-001,Csavar M6 (100 db),Kötőelemek,2490,120,40,5
+CSV-002,Csavar M8 (100 db),Kötőelemek,3190,35,30,5
+ANY-001,Anyacsavar M6 (100 db),Kötőelemek,1590,200,50,5
+TPL-001,Tipli 8 mm (50 db),Kötőelemek,990,18,25,7
+KAB-001,"Kábel NYM-J 3x1,5 (10 m)",Villamosság,6990,22,10,10
+KAP-001,"Kapcsoló, egypólusú",Villamosság,1290,60,20,10
+ALJ-001,"Dugalj, földelt",Villamosság,1490,14,20,10
+FES-001,Beltéri falfesték 10 l,Festék,15990,9,6,14
+ECS-001,Ecsetkészlet,Festék,3490,25,8,14
+SZG-001,Szigetelőszalag,Villamosság,590,80,30,7
+CSI-001,Csiszolópapír P120 (10 db),Festék,1890,40,15,7
+RAG-001,Szerelőragasztó 290 ml,Vegyi áru,2990,7,10,7

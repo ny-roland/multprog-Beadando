@@ -1,0 +1,1 @@
+"""Raktárkészlet-kezelő FastAPI-backend."""
