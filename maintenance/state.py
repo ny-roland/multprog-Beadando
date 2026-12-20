@@ -19,6 +19,29 @@ class LockError(Exception):
     """Már fut egy másik vezérlő/csere."""
 
 
+def pid_alive(pid: int) -> bool:
+    """Él-e még a megadott folyamat (Linux/macOS és Windows)."""
+    if os.name == "nt":
+        # Windows-on az os.kill(pid, 0) nem ellenőrzés, hanem leállítás lenne (WinError 87)
+        import ctypes
+
+        kernel32 = ctypes.windll.kernel32
+        handle = kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:
+            return False
+        exit_code = ctypes.c_ulong()
+        kernel32.GetExitCodeProcess(handle, ctypes.byref(exit_code))
+        kernel32.CloseHandle(handle)
+        return exit_code.value == 259  # STILL_ACTIVE
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
 class FileLock:
     """Egyszerű, folyamatazonosítós kizárózár (egy gépen egyszerre egy csere / ütemező)."""
 
@@ -52,13 +75,7 @@ class FileLock:
         pid = self._holder_pid()
         if pid is None:
             return False
-        try:
-            os.kill(pid, 0)
-        except ProcessLookupError:
-            return False
-        except PermissionError:
-            return True
-        return True
+        return pid_alive(pid)
 
     def __enter__(self) -> FileLock:
         self.acquire()
