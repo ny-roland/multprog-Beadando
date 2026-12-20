@@ -108,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "restore-test":
             _restore_test(args.backup, args.target_url)
     except Exception as exc:  # noqa: BLE001
-        logger.error("Hiba: %s", exc)
+        logger.error("Hiba: %s", exc, exc_info=True)
         return 1
     return 0
 
