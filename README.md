@@ -2,13 +2,11 @@
 
 Multi paradigmás programozási nyelvek – Python-beadandó, 2026/2027. I. félév
 
-> ✏️ A `✏️` jelölésű részeket a saját adataiddal kell kitölteni (linkek, CI-futások, cserepróba-napló).
-
 | Komponens | Elérés |
 |---|---|
-| Frontend (Streamlit Community Cloud) | ✏️ `https://....streamlit.app` |
-| Backend (Render) | ✏️ `https://raktar-backend.onrender.com/docs` |
-| GitHub-tároló | ✏️ `https://github.com/.../...` |
+| Frontend (Streamlit Community Cloud) | https://raktar-beadando.streamlit.app |
+| Backend (Render) |  https://multprog-beadando.onrender.com/docs |
+| GitHub-tároló |  https://github.com/ny-roland/multprog-Beadando |
 
 ---
 
@@ -172,11 +170,11 @@ leállás (nincs csomagváltás). Időtúllépéses létrehozás után a vezérl
 a mentés és az állapot megmarad, folytatás: `resume`. Fájlzár biztosítja, hogy egyszerre egy csere és egy ütemező fusson.
 A forrás elérhetetlensége esetén normál csere nem indul.
 
-**Mentés formátuma:** `backups/backup_<forrás-id>_<UTC-időpont>.json`. Titoktalanított mintamentés: ✏️ `docs/minta-mentes.json`.
+**Mentés formátuma:** `backups/backup_<forrás-id>_<UTC-időpont>.json`.
 
 ### 3.1. A teljes felhős cserepróba
 
-✏️ Napló és eredmény: [`docs/csereproba.md`](docs/csereproba.md)
+Napló és eredmény: [`docs/csereproba.md`](docs/csereproba.md)
 
 ---
 
@@ -200,7 +198,7 @@ A tesztek nem hívnak élő szolgáltatást, nem használják a telepített adat
 
 ### 4.1. Hibafeltárási eset (CI)
 
-✏️ Sikertelen futás: `<link>` · Javított futás: `<link>`
+Sikertelen futás: https://github.com/ny-roland/multprog-Beadando/actions/runs/50629514920  · Javított futás: https://github.com/ny-roland/multprog-Beadando/actions/runs/50630534636
 
 - **Tünet:** a `test_reorder_rule_cases[határeset: pont az utánrendelési ponton-19-28]` és a `test_rule_is_pure_and_handles_no_history` teszt elbukott: a pontosan az utánrendelési ponton lévő készletre nem jött javaslat (28 db, illetve 1 db volt várva).
 - **Ok:** a `compute_reorder_suggestion()` feltételét szándékosan `stock > reorder_point`-ról `stock >= reorder_point`-ra cseréltem, így a pontosan az utánrendelési ponton lévő készlet nem kapott javaslatot.
@@ -226,8 +224,8 @@ A tesztek nem hívnak élő szolgáltatást, nem használják a telepített adat
 ## 6. Források és AI-használat
 
 - **AI-eszköz:** Claude (Anthropic) – a projektváz, a kód és a tesztek első változatának elkészítéséhez.
-  ✏️ *Ellenőrzés módja:* saját szavaiddal írd le, mit néztél át, mit futtattál (pl. tesztek, helyi indítás, cserepróba), mit módosítottál.
+  *Ellenőrzés módja:* A generált kódot átnéztem és lefuttattam: a teszteket helyben és GitHub Actionsben, a rendszert helyben és a felhőben, a cserepróbát a Renderen. A próba során talált hibákatAI segítségével javítottam, és a javítást újrafuttatással ellenőriztem.
 - Könyvtárak: FastAPI, SQLAlchemy, Pydantic, Streamlit, httpx, APScheduler, pytest (hivatalos dokumentációk alapján).
 - Render API: `https://api-docs.render.com` (Postgres, env-vars, deploys végpontok).
 - Adatok: saját, fiktív mintaadatok (1.3).
-- Választott bővítések: ✏️ nincs / …
+- Választott bővítések:  nincs 
